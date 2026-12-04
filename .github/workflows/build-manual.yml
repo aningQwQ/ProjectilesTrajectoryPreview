@@ -1,0 +1,66 @@
+# 手动构建工作流 —— 只在 Actions 页面点 "Run workflow" 时运行。
+# 不响应 push / pull_request / schedule，确保任何一次构建都是你亲手触发的。
+#
+# 用法：Actions → 左侧 "build (manual)" → Run workflow → 选择本分支 → Run。
+# 构建完成后在本次运行页面底部下载 Artifacts。
+
+name: build (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'Gradle 任务'
+        required: true
+        type: choice
+        options:
+          - build
+          - check
+          - test
+          - assemble
+        default: build
+      upload_artifacts:
+        description: '上传 build/libs 里的 jar'
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-manual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: setup jdk
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: build
+        run: ./gradlew ${{ inputs.task }} --stacktrace
+
+      - name: capture build artifacts
+        if: ${{ inputs.upload_artifacts && success() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ptp-${{ github.ref_name }}-${{ github.run_number }}
+          path: build/libs/
+          if-no-files-found: warn
