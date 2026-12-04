@@ -3,13 +3,14 @@
 	"id": "ptp",
 	"version": "${version}",
 	"name": "Projectiles Trajectory Prediction",
-	"description": "Shows the trajectory of projectiles like arrows, snowballs, eggs, tridents and ender pearls.",
+	"description": "Shows the trajectory of projectiles like arrows, snowballs, eggs, tridents and ender pearls. Unlocked build: works without a server-side install.",
 	"authors": [
-		"maDU59_"
+		"maDU59_",
+		"aningQwQ (unlocked fork)"
 	],
 	"contact": {
-		"homepage": "https://madu59.github.io/",
-		"sources": "https://github.com/maDU59/ProjectilesTrajectoryPreview"
+		"homepage": "https://github.com/aningQwQ/ProjectilesTrajectoryPreview",
+		"sources": "https://github.com/aningQwQ/ProjectilesTrajectoryPreview"
 	},
 	"license": "MIT",
 	"icon": "assets/ptp/icon.png",
@@ -21,8 +22,8 @@
 		"client": [
 			"fr.madu59.ptp.PtpClient"
 		],
-		"modmenu": [ 
-			"fr.madu59.ptp.config.configscreen.ModMenuApiImpl" 
+		"modmenu": [
+			"fr.madu59.ptp.config.configscreen.ModMenuApiImpl"
 		]
 	},
 	"depends": {
