@@ -361,11 +361,11 @@ public class PtpClient implements ClientModInitializer {
     }
 
     public static boolean isEnabled() {
-        return client.hasSingleplayerServer() || serverHasMod;
+        return true; // PTP unlocked: 不再要求服务端安装本模组
     }
 
     public static boolean isEnabled(ProjectileData projectileData) {
-        return client.hasSingleplayerServer() || serverHasMod || projectileData.bypassAntiCheat;
+        return true; // PTP unlocked: 不再要求服务端安装本模组
     }
 
     public static float getTickProgress(){
